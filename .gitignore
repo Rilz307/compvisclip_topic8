@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Private data (HARUS TIDAK PERNAH di-commit)
+data/private/
+data/private
+dataset_perahu/
+hasil_eksperimen/
+*.private.*
+# Log notebook / turunan yang mengandung path/nama file
+**/2_log_prediksi_lengkap.csv
+# Foto/dataset (jaga-jaga)
+*.heic
+*.HEIC
+
+# Model weights/cache
+.cache/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Streamlit secrets
+.streamlit/secrets.toml

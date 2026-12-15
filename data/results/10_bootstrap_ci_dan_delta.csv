@@ -1,0 +1,13 @@
+﻿stage,tahap,metric,value_pct,ci95_low,ci95_high,jenis,comparison,delta_pp,ci_includes_zero
+Tahap 1 - Raw Local Labels,1.0,accuracy,47.31182795698925,37.60752688172043,58.06451612903226,ci95_metrik,,,
+Tahap 1 - Raw Local Labels,1.0,macro_f1,47.3924164488293,36.89483533644717,57.218975849527475,ci95_metrik,,,
+Tahap 2 - Basic Template Prompts,2.0,accuracy,54.83870967741935,44.086021505376344,64.51612903225806,ci95_metrik,,,
+Tahap 2 - Basic Template Prompts,2.0,macro_f1,52.78966131907309,41.08727785758614,62.692778249707494,ci95_metrik,,,
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3.0,accuracy,83.87096774193549,76.34408602150538,91.39784946236558,ci95_metrik,,,
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3.0,macro_f1,82.86819563415308,75.2338172667441,89.97510008788204,ci95_metrik,,,
+,,accuracy,,-4.301075268817208,19.354838709677423,ci95_selisih_antar_tahap,Tahap 2 - Tahap 1,7.526881720430104,True
+,,macro_f1,,-7.4065929405727005,16.54350972985435,ci95_selisih_antar_tahap,Tahap 2 - Tahap 1,5.397244870243789,True
+,,accuracy,,13.97849462365592,43.01075268817205,ci95_selisih_antar_tahap,Tahap 3 - Tahap 2,29.032258064516135,False
+,,macro_f1,,16.868665845229586,44.366365981281064,ci95_selisih_antar_tahap,Tahap 3 - Tahap 2,30.07853431507999,False
+,,accuracy,,25.806451612903217,48.38709677419354,ci95_selisih_antar_tahap,Tahap 3 - Tahap 1,36.55913978494624,False
+,,macro_f1,,25.175620148756217,46.517752830448906,ci95_selisih_antar_tahap,Tahap 3 - Tahap 1,35.47577918532378,False

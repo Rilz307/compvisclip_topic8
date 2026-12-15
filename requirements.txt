@@ -1,0 +1,12 @@
+# Tested with Python 3.11/3.12 recommended (dev environment used Python 3.14 for unit tests only).
+# Pin versions after you verify in your deploy environment.
+streamlit>=1.50,<2
+torch>=2.2,<3
+transformers>=4.41,<5
+pillow>=10.0
+pillow-heif>=0.16
+numpy>=1.26,<3
+pandas>=2.0,<3
+safetensors>=0.4
+# torchvision is sometimes required by CLIP image processor backends; keep it if your env needs it.
+# torchvision>=0.17,<1

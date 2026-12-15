@@ -1,0 +1,236 @@
+{
+  "research_title": "Evaluasi Inkremental Rekayasa Prompt pada Model Vision-Language CLIP untuk Klasifikasi Zero-Shot dan Deskripsi Citra Perahu Tradisional Sulawesi Tenggara",
+  "timestamp_start": "2026-12-14T13:10:10",
+  "timestamp_export": "2026-12-14T13:20:11",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "pillow": "13.0.0",
+    "pillow_heif": "1.9.0",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "imagehash": "5.0.3",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4"
+  },
+  "device": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "dtype": "torch.float16"
+  },
+  "determinism_note": "cudnn.deterministic=True, use_deterministic_algorithms(warn_only=True); fp16 pada GPU dan operasi CUDA tertentu dapat menyebabkan selisih numerik kecil antar-run/perangkat.",
+  "models": {
+    "clip": "openai/clip-vit-large-patch14-336",
+    "blip": "Salesforce/blip-image-captioning-large"
+  },
+  "dataset": {
+    "dir": "/content/drive/MyDrive/dataset_perahu/",
+    "classes": [
+      "katinting",
+      "bagan",
+      "koli-koli"
+    ],
+    "n_files_supported": 93,
+    "n_valid": 93,
+    "n_valid_per_class": {
+      "katinting": 31,
+      "bagan": 31,
+      "koli-koli": 31
+    },
+    "n_exact_duplicate_files": 0,
+    "n_files_in_near_duplicate_pairs": 0
+  },
+  "task1": {
+    "n_images_evaluated": 93,
+    "prompts": {
+      "tahap_1": {
+        "katinting": [
+          "katinting"
+        ],
+        "bagan": [
+          "bagan"
+        ],
+        "koli-koli": [
+          "koli-koli"
+        ]
+      },
+      "tahap_2": {
+        "katinting": [
+          "a photo of a katinting traditional wooden boat"
+        ],
+        "bagan": [
+          "a photo of a bagan traditional fishing boat"
+        ],
+        "koli-koli": [
+          "a photo of a koli-koli traditional wooden canoe"
+        ]
+      },
+      "tahap_3": {
+        "koli-koli": [
+          "a very small narrow traditional wooden canoe with both ends pointed (double-ended) and no flat stern",
+          "a tiny wooden outrigger canoe with bamboo balance poles moored on a stone embankment",
+          "a small narrow wooden rowboat with wooden paddles and no engine mount",
+          "fishermen sitting inside a very small narrow wooden paddle canoe on open sea water",
+          "a compact traditional coastal canoe with slim pointed bow and pointed stern",
+          "a small hand-paddled wooden fishing skiff near the shore without a transom"
+        ],
+        "katinting": [
+          "a long slender traditional Indonesian painted wooden boat with a flat square transom stern for mounting an engine",
+          "an elongated narrow open-hull wooden plank boat with a flat rear engine mount and no outriggers",
+          "a long skinny colorful wooden motorized fishing boat without a roof or cabin",
+          "a very long narrow wooden fishing boat resting on a muddy shore at low tide, featuring a flat rear seat and motor bracket",
+          "an open long narrow wooden boat with fishing nets inside floating on calm harbor water",
+          "a slender Indonesian coastal wooden boat equipped with a small rear outboard motor on a flat stern"
+        ],
+        "bagan": [
+          "a traditional Indonesian lift-net fishing boat with two tall masts and wide bamboo outrigger frames",
+          "a fishing vessel with extensive horizontal bamboo lattice wings extending wide over the water",
+          "a wooden boat with twin tall poles, dense rigging cables, and wide bamboo net frames on the sea",
+          "an Indonesian bagan rambo fishing boat with wide bamboo scaffolding for hanging fishing nets",
+          "a large winged bamboo frame structure mounted on a boat hull for night lift-net fishing",
+          "a coastal fishing boat surrounded by wide horizontal bamboo poles and suspended nets"
+        ]
+      }
+    },
+    "tta": {
+      "image_batch_size": 8,
+      "tta_views": [
+        "original",
+        "hflip",
+        "center_crop_75",
+        "center_crop_55"
+      ],
+      "crop_fractions": {
+        "center_crop_75": 0.75,
+        "center_crop_55": 0.55
+      },
+      "n_error_figures": 6,
+      "run_grid": true,
+      "grid_models": [
+        "openai/clip-vit-base-patch32",
+        "openai/clip-vit-base-patch16",
+        "openai/clip-vit-large-patch14",
+        "openai/clip-vit-large-patch14-336"
+      ],
+      "n_bootstrap": 2000,
+      "run_ablation": true
+    },
+    "logit_scale": 100.0,
+    "temperature_tau": 0.01,
+    "softmax_note": "softmax(logit_scale * cosine); bukan probabilitas terkalibrasi",
+    "ablation_run": true,
+    "bootstrap": {
+      "n_resamples": 2000,
+      "paired_across_stages": true,
+      "ci": "95% percentile"
+    },
+    "grid_extension": {
+      "run": true,
+      "models": [
+        "openai/clip-vit-base-patch32",
+        "openai/clip-vit-base-patch16",
+        "openai/clip-vit-large-patch14",
+        "openai/clip-vit-large-patch14-336"
+      ],
+      "view_modes": [
+        "center_crop",
+        "pad",
+        "multi_view",
+        "tta4"
+      ],
+      "prompt_stages": [
+        1,
+        2,
+        3
+      ],
+      "selection": "tidak ada seleksi konfigurasi; deskriptif/eksploratif; perbandingan ganda tidak dikoreksi"
+    },
+    "validity_note": "Tahap 3 mengubah prompt ensembling DAN TTA sekaligus; peningkatan = efek kombinasi."
+  },
+  "task2": {
+    "sampling": {
+      "max_per_class": 10,
+      "seed": 42,
+      "n_per_class": {
+        "katinting": 10,
+        "bagan": 10,
+        "koli-koli": 10
+      },
+      "sample_files": [
+        "/content/drive/MyDrive/dataset_perahu/katinting/WhatsApp Image 2026-12-13 at 20.09.02.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/katinting/20261213_075546.heic",
+        "/content/drive/MyDrive/dataset_perahu/katinting/WhatsApp Image 2026-12-13 at 20.08.56.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/katinting/WhatsApp Image 2026-12-13 at 20.08.26.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/katinting/20261212_160837.heic",
+        "/content/drive/MyDrive/dataset_perahu/katinting/20261212_160853.heic",
+        "/content/drive/MyDrive/dataset_perahu/katinting/WhatsApp Image 2026-12-13 at 20.09.06.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/katinting/WhatsApp Image 2026-12-13 at 20.08.57.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/katinting/20261213_075400.heic",
+        "/content/drive/MyDrive/dataset_perahu/katinting/20261212_160147.heic",
+        "/content/drive/MyDrive/dataset_perahu/bagan/images.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/desa-nelayan-tanjung.jpg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/images (6).jpeg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/images (10).jpeg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/9566199890_4ec26098e7_c.jpg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/Bagang.jpg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/perawatan-perahu-bagang-ywux-dom.jpg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/images (7).jpeg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/bagan-or-bagang-is-a-tool-for-catching-fish-shrimp-squid-types-of-fishing-vessels-in-indonesia-photo.jpg",
+        "/content/drive/MyDrive/dataset_perahu/bagan/1149.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/lomba-dayung-perahu-sampan-di-batam-1cwoz-dom.jpg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/IMG_f842d917-5b1f-4b05-8928-9c1d4d40a585.jpg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/images (4).jpeg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/a58990ac-4686-4fc9-b170-488e3df7124c.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/88946680_204601130876968_7116580996371185664_n.jpg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/8e9da862-8a8f-49b7-a56b-f8ca711afd0d.jpeg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/lombat-perahu-dayung-tradisional-di-papua-1b8eo-dom.jpg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/images (5).jpeg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/IMG_7a8ea243-0cca-476c-8338-2c9d4d80b00e.jpg",
+        "/content/drive/MyDrive/dataset_perahu/koli-koli/2500a459-ca67-46b3-b782-86a21c4edefc.jpeg"
+      ]
+    },
+    "decoding": {
+      "max_new_tokens": 40,
+      "num_beams": 5,
+      "do_sample": false
+    },
+    "mode_b_prefix": "a coastal scene in indonesia showing",
+    "clipscore_formula": "max(100 * cos(E_I, E_C), 0); skala 0-100 operasional penelitian ini",
+    "hallucination_keywords": [
+      "house",
+      "building",
+      "hut",
+      "shack",
+      "bridge",
+      "pier",
+      "dock",
+      "jetty",
+      "kayak",
+      "surfboard",
+      "paddleboard",
+      "yacht",
+      "cruise",
+      "ship",
+      "ferry",
+      "raft",
+      "houseboat"
+    ],
+    "keyword_matching": "regex word-boundary, case-insensitive, jamak sederhana (s/es)",
+    "chair_standard": "TIDAK dihitung: tidak ada anotasi objek referensi",
+    "keyword_object_rate": "TIDAK TERSEDIA: denominator objek tidak dapat ditentukan andal (NaN, bukan 0)",
+    "manual_annotation_columns": [
+      "visual_grounded",
+      "boat_type_correct",
+      "unsupported_object",
+      "morphological_accuracy",
+      "evaluation_notes"
+    ]
+  },
+  "n_failed_records": 0
+}

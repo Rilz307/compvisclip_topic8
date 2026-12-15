@@ -1,0 +1,19 @@
+﻿stage,tahap,class,precision,recall,f1_score,support
+Tahap 1 - Raw Local Labels,1,katinting,41.66666666666667,48.38709677419355,44.776119402985074,31.0
+Tahap 1 - Raw Local Labels,1,bagan,46.42857142857143,41.935483870967744,44.06779661016949,31.0
+Tahap 1 - Raw Local Labels,1,koli-koli,55.172413793103445,51.61290322580645,53.333333333333336,31.0
+Tahap 1 - Raw Local Labels,1,macro avg,47.755883962780516,47.31182795698925,47.3924164488293,93.0
+Tahap 1 - Raw Local Labels,1,weighted avg,47.75588396278051,47.31182795698925,47.392416448829294,93.0
+Tahap 1 - Raw Local Labels,1,accuracy,,,47.31182795698925,93.0
+Tahap 2 - Basic Template Prompts,2,katinting,42.25352112676056,96.7741935483871,58.82352941176471,31.0
+Tahap 2 - Basic Template Prompts,2,bagan,92.3076923076923,38.70967741935484,54.54545454545454,31.0
+Tahap 2 - Basic Template Prompts,2,koli-koli,100.0,29.03225806451613,45.0,31.0
+Tahap 2 - Basic Template Prompts,2,macro avg,78.18707114481764,54.83870967741936,52.78966131907309,93.0
+Tahap 2 - Basic Template Prompts,2,weighted avg,78.18707114481762,54.83870967741935,52.789661319073076,93.0
+Tahap 2 - Basic Template Prompts,2,accuracy,,,54.83870967741935,93.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,katinting,100.0,51.61290322580645,68.08510638297872,31.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,bagan,100.0,100.0,100.0,31.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,koli-koli,67.3913043478261,100.0,80.51948051948052,31.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,macro avg,89.13043478260869,83.87096774193549,82.86819563415308,93.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,weighted avg,89.1304347826087,83.87096774193549,82.86819563415308,93.0
+Tahap 3 - Prompt Ensembling + Multi-Crop TTA,3,accuracy,,,83.87096774193549,93.0

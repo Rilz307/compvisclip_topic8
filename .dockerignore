@@ -1,0 +1,42 @@
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Private data - JANGAN masuk image
+data/private/
+data/private
+dataset_perahu/
+hasil_eksperimen/
+**/2_log_prediksi_lengkap.csv
+
+# Notebook & prompt sumber (tidak perlu di image runtime)
+CLIP_BLIP_Perahu_Sultra_(3).ipynb
+PROMPT_OPENCODE_STREAMLIT_CLIP_PERAHU.md
+
+# Contoh lokal (opsional, jangan diasumsikan aman)
+examples/*.jpg
+examples/*.jpeg
+examples/*.png
+examples/*.heic
+examples/*.JPG
+examples/*.JPEG
+examples/*.PNG
+examples/*.HEIC
+
+# Model caches
+.cache/
+*.pt
+*.pth
